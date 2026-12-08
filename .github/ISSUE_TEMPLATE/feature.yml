@@ -1,0 +1,16 @@
+name: Proponer una función
+description: Algo del Anexo Técnico que falta en la librería
+labels: [enhancement]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué te gustaría que hiciera la librería?
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente oficial
+      description: Versión del Anexo Técnico y sección, o resolución de la DIAN.
+      placeholder: "Anexo Técnico 1.9, sección 11.2"
