@@ -1,0 +1,22 @@
+name: Reportar un error
+description: Algo no funciona o la DIAN rechazó un documento generado con la librería
+labels: [bug]
+body:
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: ¿Qué pasó?
+      description: Describe el error. Si la DIAN rechazó el documento, pega el código y el mensaje de rechazo.
+    validations:
+      required: true
+  - type: textarea
+    id: codigo
+    attributes:
+      label: Código para reproducirlo
+      description: "⚠️ No pegues claves técnicas, PINs ni datos reales de clientes."
+      render: ts
+  - type: input
+    id: version
+    attributes:
+      label: Versión de facturacion-dian y de Node.js
+      placeholder: "0.1.0 / Node 22"
