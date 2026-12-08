@@ -1,0 +1,69 @@
+{
+  "name": "facturacion-dian",
+  "version": "0.1.0",
+  "description": "Utilidades open source para la facturación electrónica de la DIAN (Colombia): CUFE, CUDE, NIT y dígito de verificación, formatos del Anexo Técnico.",
+  "main": "./dist/index.cjs",
+  "directories": {
+    "example": "examples",
+    "test": "test"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "dian",
+    "colombia",
+    "factura electronica",
+    "facturacion electronica",
+    "cufe",
+    "cude",
+    "nit",
+    "digito de verificacion",
+    "ubl",
+    "e-invoicing"
+  ],
+  "author": "Juan Esteban Ruiz Calderón <esteban8ruiz888@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/esteban8ruiz888-ship-it/facturacion-dian.git"
+  },
+  "bugs": {
+    "url": "https://github.com/esteban8ruiz888-ship-it/facturacion-dian/issues"
+  },
+  "homepage": "https://github.com/esteban8ruiz888-ship-it/facturacion-dian#readme"
+}
