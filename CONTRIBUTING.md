@@ -8,6 +8,8 @@
 2. Comenta en el issue que lo vas a tomar, para que nadie duplique el trabajo.
 3. Haz fork, crea una rama (`git checkout -b feat/cuds`) y trabaja.
 
+Para desarrollar necesitas Node.js 22 o superior (lo piden vitest y tsup). La librería publicada sigue funcionando con Node.js 18 o superior, y la CI lo comprueba.
+
 ```bash
 git clone https://github.com/<tu-usuario>/facturacion-dian.git
 cd facturacion-dian

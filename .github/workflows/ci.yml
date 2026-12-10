@@ -6,11 +6,14 @@ on:
   pull_request:
 
 jobs:
+  # Pruebas, typecheck y build. Las herramientas de desarrollo
+  # (vitest 5, tsup 9) piden Node 22 o superior.
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        node: [18, 20, 22]
+        node: [22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,3 +23,38 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # La librería publicada promete Node >= 18 (package.json "engines").
+  # Se compila con Node 22 y se comprueba que el paquete construido
+  # carga y funciona en Node 18 y 20, en ESM y en CommonJS.
+  compat:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Smoke test del paquete construido
+        run: |
+          node --version
+          node --input-type=module -e "
+            import { calcularDV, calcularCUFE } from './dist/index.js';
+            if (calcularDV('800197268') !== 4) throw new Error('ESM: calcularDV falló');
+            if (typeof calcularCUFE !== 'function') throw new Error('ESM: falta calcularCUFE');
+            console.log('ESM ok');
+          "
+          node -e "
+            const { calcularDV, calcularCUFE } = require('./dist/index.cjs');
+            if (calcularDV('800197268') !== 4) throw new Error('CJS: calcularDV falló');
+            if (typeof calcularCUFE !== 'function') throw new Error('CJS: falta calcularCUFE');
+            console.log('CJS ok');
+          "
